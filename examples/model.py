@@ -34,6 +34,23 @@ if __name__ == "__main__":
 
     print(torch.argmax(out, dim = 1))
 
-class CNN(torch.nn.module):
+class CNN(torch.nn.Module):
     def __init__(self):
-        self = self
+        super(CNN, self).__init__()
+        self.flatten = torch.nn.Flatten()
+        self.conv1 = torch.nn.Conv2d(1, 8, 3)
+        self.relu = torch.nn.ReLU()
+        self.conv2 = torch.nn.Conv2d(8, 16, 3)
+        self.pool = torch.nn.MaxPool2d(2)
+        self.fc = torch.nn.Linear(400, 10)
+
+    def forward(self, x):
+        x = self.conv1(x)
+        x = self.relu(x)
+        x = self.pool(x)
+        x = self.conv2(x)
+        x = self.relu(x)
+        x = self.pool(x)
+        x = self.flatten(x)
+        x = self.fc(x)
+        return x
