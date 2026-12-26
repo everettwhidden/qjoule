@@ -1,4 +1,4 @@
-from quantscope.energy import layer_macs, layer_bytes_moved, layer_intensity, layer_energy
+from quantscope.energy import layer_macs, layer_bytes_moved, layer_intensity, layer_energy, layer_shapes
 import torch.nn as nn
 from quantscope.energy import bound
 from quantscope.chips import CHIPS
@@ -17,20 +17,19 @@ model = MLP(784, 64, 10)
 weights = torch.load("results/mlp.pt")
 model.load_state_dict(weights)
 
+
+
 train_data, test_data = get_data()
 test_loader = DataLoader(test_data, batch_size=64)
 
+x = torch.zeros(1, 1, 28, 28)
+print(layer_shapes(model, x))
+
+print(nn.Linear(784, 64).weight.shape)
+print(nn.Conv2d(1, 8, 3).weight.shape)
 
 
-print(layer_macs(model.fc1))
-print(layer_bytes_moved(model.fc2, 4))
-print(layer_intensity(model.fc1, 4))
 
-print(bound(model.fc1, 4, CHIPS["mcu_example"]))
 
-print(layer_energy(model.fc1, 4, CHIPS["gpu_example"]))
-print(layer_energy(model.fc1, 4, CHIPS["mcu_example"]))
-print(layer_energy(model.fc1, 32, CHIPS["gpu_example"]))
-print(layer_energy(model.fc1, 32, CHIPS["mcu_example"]))
 
 

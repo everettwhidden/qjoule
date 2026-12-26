@@ -86,7 +86,7 @@ From 8-bit to 2-bit, fc2's bytes moved only drop ~2x (980 B -> 500 B). This is b
 
 **Quantizing MNIST MLP on ESP32 vs NVIDIA H100**
 
-When analyzing layer time, I estimate the ESP32's time per layer remains the same for every number of bits, while the H100 sees a 7x speed up from 32-bit to 4-bit. When analyzing layer energy, I estimate that while the model being quantized to 4-bit weights  cuts energy costs in both chips, the H100 experiences a greater amount saved (ESP32 - 2.4x, H100 - 5.8x) from 32-bit to 4-bit. On the ESP32, 4-bit doesn't cut any time but uses less energy.
+When analyzing layer time, I estimate that the ESP32's time per layer remains the same for every number of bits, while the H100 sees a 7x speed up from 32-bit to 4-bit. When analyzing layer energy, I estimate that while the model being quantized to 4-bit weights  cuts energy costs in both chips, the H100 experiences a greater amount saved (ESP32 - 2.4x, H100 - 5.8x) from 32-bit to 4-bit. On the ESP32, 4-bit doesn't cut any time but uses less energy.
 
 On the ESP32, the MACs slow its speed, rather than the bytes from weights being loaded from memory to do the math. In contrast, the H100's slowness stems from its memory speed. Quantization does not affect the speed of the MACs (compute), but the amount of bits and therefore the amount of bytes (memory). 
 

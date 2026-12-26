@@ -10,7 +10,7 @@ from .eval import evaluate
 def model_size_bytes(m, bits):
     total = 0
     for layer in m.modules():
-        if isinstance(layer, nn.Linear):
+        if isinstance(layer, (nn.Linear, nn.Conv2d)):
             total += layer_size_bytes(layer, bits)
     return total
 
@@ -32,7 +32,7 @@ def quantize(w, b):
 def quantize_model(model, b, layer_name=None):
     m = copy.deepcopy(model)
     for name, layer in m.named_modules():
-        if isinstance(layer, nn.Linear) and (layer_name is None or name == layer_name):
+        if isinstance(layer, (nn.Linear, nn.Conv2d)) and (layer_name is None or name == layer_name):
             q, s = quantize(layer.weight, b)
             with torch.no_grad():    
                 layer.weight.copy_(s * q.float())
@@ -42,7 +42,7 @@ def layer_sensitivity(model, loader, bits_list):
     m = copy.deepcopy(model)
     acc_table = {}
     for name, layer in m.named_modules():
-        if not isinstance(layer, nn.Linear):
+        if not isinstance(layer, (nn.Linear, nn.Conv2d)):
             continue
         acc_table[name] = {}
         for b in bits_list:

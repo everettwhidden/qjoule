@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import torch.nn as nn
 from .quantize import quantize_model, model_size_bytes, layer_sensitivity
 from .eval import evaluate
-from .energy import layer_macs, layer_bytes_moved, layer_intensity, layer_energy, layer_time
+from .energy import layer_macs, layer_bytes_moved, layer_intensity, layer_energy, layer_time, layer_shapes
 
 class AnalysisResult():
     def __init__(self, baseline, sweep, layers, baseline_bytes, energy, joules, times, chip=None):
@@ -208,17 +208,20 @@ def analyze(model, loader, bits, chip=None):
         sweep[bit] = evaluate(q_model, loader), model_size_bytes(q_model, bit)  # acc, bytes
     layers = layer_sensitivity(model, loader, bits)
     baseline_bytes = sum(p.numel() for p in model.parameters()) * 4
+    images, _ = next(iter(loader))
+    shapes = layer_shapes(model, images[:1])  # one image, so counts are per image
     for name, layer in model.named_modules():
-        if isinstance(layer, nn.Linear):
+        if isinstance(layer, (nn.Linear, nn.Conv2d)):
+            n_in, n_out = shapes[name]
             energy[name] = {}
             for bit in bits:
-                energy[name][bit] = (layer_macs(layer), layer_bytes_moved(layer, bit), layer_intensity(layer, bit))
+                energy[name][bit] = (layer_macs(layer, n_out), layer_bytes_moved(layer, bit, n_in, n_out), layer_intensity(layer, bit, n_in, n_out))
             if joules is not None:
                 joules[name] = {}
                 times[name] = {}
                 for bit in bits_32:
-                    joules[name][bit] = layer_energy(layer, bit, chip)
-                    times[name][bit] = layer_time(layer, bit, chip)
+                    joules[name][bit] = layer_energy(layer, bit, n_in, n_out, chip)
+                    times[name][bit] = layer_time(layer, bit, n_in, n_out, chip)
 
     return AnalysisResult(baseline, sweep, layers, baseline_bytes, energy, joules, times, chip)
     

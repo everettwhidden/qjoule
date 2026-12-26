@@ -33,3 +33,7 @@ if __name__ == "__main__":
     print(label)
 
     print(torch.argmax(out, dim = 1))
+
+class CNN(torch.nn.module):
+    def __init__(self):
+        self = self
