@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import torch.nn as nn
 import warnings
+import copy
 from .quantize import quantize_model, model_size_bytes, layer_sensitivity
 from .eval import evaluate
 from .energy import layer_macs, layer_bytes_moved, layer_intensity, layer_energy, layer_time, layer_shapes
@@ -195,6 +196,7 @@ class AnalysisResult():
         
 
 def analyze(model, loader, bits, chip=None):
+    model = copy.deepcopy(model).eval()
     baseline = evaluate(model, loader)
     sweep = {}  # entire model gets quantized
     energy = {}
