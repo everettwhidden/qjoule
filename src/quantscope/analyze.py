@@ -1,8 +1,10 @@
 import matplotlib.pyplot as plt
 import torch.nn as nn
+import warnings
 from .quantize import quantize_model, model_size_bytes, layer_sensitivity
 from .eval import evaluate
 from .energy import layer_macs, layer_bytes_moved, layer_intensity, layer_energy, layer_time, layer_shapes
+
 
 class AnalysisResult():
     def __init__(self, baseline, sweep, layers, baseline_bytes, energy, joules, times, chip=None):
@@ -196,6 +198,7 @@ def analyze(model, loader, bits, chip=None):
     baseline = evaluate(model, loader)
     sweep = {}  # entire model gets quantized
     energy = {}
+    warning_layers = []
     if chip is not None:
         joules = {}
         times = {}
@@ -222,6 +225,12 @@ def analyze(model, loader, bits, chip=None):
                 for bit in bits_32:
                     joules[name][bit] = layer_energy(layer, bit, n_in, n_out, chip)
                     times[name][bit] = layer_time(layer, bit, n_in, n_out, chip)
+        elif list(layer.parameters(recurse=False)):
+            warning_layers.append((name, type(layer).__name__))
+        
+    if warning_layers:
+        skipped = ", ".join(f"{name} ({kind})" for name, kind in warning_layers)
+        warnings.warn(f"QuantScope skipped layers it doesn't support: {skipped}. The totals don't include them.")
 
     return AnalysisResult(baseline, sweep, layers, baseline_bytes, energy, joules, times, chip)
     
