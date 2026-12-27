@@ -49,6 +49,21 @@ r.plot_size()
 r.plot_energy()
 ```
 
+Using your own chip (a chip is just a dict with these four numbers):
+
+```python
+my_chip = {
+    "macs_per_s": 1e9,        # fp32 multiply-adds per second
+    "bytes_per_s": 2e9,       # memory bandwidth
+    "pj_per_mac_fp32": 4.6,   # picojoules per fp32 multiply-add
+    "pj_per_byte": 10,        # picojoules per byte moved
+}
+
+r = analyze(model, test_loader, bits=[8, 4], chip=my_chip)
+```
+
+The numbers above are made up. Spec sheets usually list FLOPS, and one MAC is 2 FLOPs, so divide by 2. See `src/quantscope/chips.py` for the built-in chips and where their numbers come from.
+
 ## Results (MNIST MLP)
 
 Model: 784 → 64 → 10 MLP, 50,890 parameters, 96.51% test accuracy at float32.

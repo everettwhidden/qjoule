@@ -6,6 +6,7 @@ from .quantize import quantize_model, model_size_bytes, layer_sensitivity
 from .eval import evaluate
 from .energy import layer_macs, layer_bytes_moved, layer_intensity, layer_energy, layer_time, layer_shapes
 
+CHIP_KEYS = ["macs_per_s", "bytes_per_s", "pj_per_mac_fp32", "pj_per_byte"]
 
 class AnalysisResult():
     def __init__(self, baseline, sweep, layers, baseline_bytes, energy, joules, times, chip=None):
@@ -193,9 +194,12 @@ class AnalysisResult():
 
 
 
-        
 
 def analyze(model, loader, bits, chip=None):
+    if chip is not None:
+        missing = [k for k in CHIP_KEYS if k not in chip.keys()]
+        if missing:
+            raise ValueError(f"your chip is missing the following keys: {missing}")
     model = copy.deepcopy(model).eval()
     baseline = evaluate(model, loader)
     sweep = {}  # entire model gets quantized

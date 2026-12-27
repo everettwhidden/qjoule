@@ -49,3 +49,17 @@ def test_no_chip():
     r = analyze(model, fake_loader(), [8, 4])
     assert r.joules is None
     assert r.times is None
+
+
+def test_missing_chip_keys():
+    model = nn.Sequential(nn.Flatten(), nn.Linear(64, 10))
+    with pytest.raises(ValueError, match="pj_per_byte"):
+        analyze(model, fake_loader(), [4], {"macs_per_s": 1e9, "bytes_per_s": 1e9, "pj_per_mac_fp32": 4.6})
+    with pytest.raises(ValueError):
+        analyze(model, fake_loader(), [4], {})
+
+
+@pytest.mark.parametrize("name", list(CHIPS))
+def test_built_in_chips_work(name):
+    model = nn.Sequential(nn.Flatten(), nn.Linear(64, 10))
+    analyze(model, fake_loader(), [4], CHIPS[name])
