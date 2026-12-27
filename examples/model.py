@@ -21,19 +21,6 @@ class MLP(torch.nn.Module):
         x = self.fc2(x)
         return x
 
-
-if __name__ == "__main__":
-    image, label = train_data[0]
-
-    model = MLP(784, 64, 10)
-    out = model(image)
-
-    print(out)
-    print(out.shape)
-    print(label)
-
-    print(torch.argmax(out, dim = 1))
-
 class CNN(torch.nn.Module):
     def __init__(self):
         super(CNN, self).__init__()
@@ -54,3 +41,5 @@ class CNN(torch.nn.Module):
         x = self.flatten(x)
         x = self.fc(x)
         return x
+
+
