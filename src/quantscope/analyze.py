@@ -2,11 +2,17 @@ import matplotlib.pyplot as plt
 import torch.nn as nn
 import warnings
 import copy
+from pathlib import Path
 from .quantize import quantize_model, model_size_bytes, layer_sensitivity
 from .eval import evaluate
 from .energy import layer_macs, layer_bytes_moved, layer_intensity, layer_energy, layer_time, layer_shapes
 
 CHIP_KEYS = ["macs_per_s", "bytes_per_s", "pj_per_mac_fp32", "pj_per_byte"]
+
+def save_plot(fig, path):
+    # make the folder if it isn't there yet
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path)
 
 class AnalysisResult():
     def __init__(self, baseline, sweep, layers, baseline_bytes, energy, joules, times, chip=None):
@@ -151,7 +157,7 @@ class AnalysisResult():
         ax1.legend()
         ax2.legend()
         fig.tight_layout()
-        fig.savefig(path)
+        save_plot(fig, path)
         plt.close(fig)
 
     def plot_size(self, path="results/size.png"):
@@ -166,7 +172,7 @@ class AnalysisResult():
         ax.set_title("bits vs bytes")
         ax.legend()
         fig.tight_layout()
-        fig.savefig(path)
+        save_plot(fig, path)
         plt.close(fig)
 
     def plot_energy(self, path="results/energy.png"):
@@ -191,7 +197,7 @@ class AnalysisResult():
         ax.set_title("estimated energy vs bits (unvalidated)")
         ax.legend()
         fig.tight_layout()
-        fig.savefig(path)
+        save_plot(fig, path)
         plt.close(fig)
 
 

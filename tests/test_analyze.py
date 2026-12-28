@@ -63,3 +63,13 @@ def test_missing_chip_keys():
 def test_built_in_chips_work(name):
     model = nn.Sequential(nn.Flatten(), nn.Linear(64, 10))
     analyze(model, fake_loader(), [4], CHIPS[name])
+
+
+def test_plots_make_their_folder(tmp_path):
+    model = nn.Sequential(nn.Flatten(), nn.Linear(64, 10))
+    r = analyze(model, fake_loader(), [8, 4], CHIPS["esp32"])
+    folder = tmp_path / "new" / "results"
+    r.plot_accuracy(folder / "accuracy.png")
+    r.plot_size(folder / "size.png")
+    r.plot_energy(folder / "energy.png")
+    assert len(list(folder.glob("*.png"))) == 3

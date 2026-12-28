@@ -26,6 +26,8 @@ def layer_size_bytes(layer, bits):
 def quantize(w, b):
     max_abs = w.abs().max().item()
     s = max_abs / (2**(b-1) - 1)
+    if s == 0:
+        s = 1.0  # all weights are 0, avoid dividing by 0
     q = torch.round(w/s).to(torch.int8)
     return q, s
 

@@ -42,3 +42,10 @@ def test_layer_size():
 def test_model_size():
     model = nn.Sequential(nn.Linear(784, 64), nn.ReLU(), nn.Linear(64, 10))
     assert model_size_bytes(model, 4) == 25712
+
+
+def test_quantize_all_zeros():
+    # used to be 0 / 0
+    q, s = quantize(torch.zeros(3), 4)
+    assert q.tolist() == [0, 0, 0]
+    assert s == 1.0
