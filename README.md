@@ -135,7 +135,7 @@ On MNIST, the CNN has a better initial accuracy than the MLP. When quantized fro
 | H100 energy | 5.8x less | 1.26x less |
 | H100 time | 7.0x less | 1.4x less |
 
-As quantization only shrinks weights, inputs and outputs stay float32. In the MLP, since there are unique weights for each connection, the majority of the model's movement is weights (weights are ~98% at 32-bit) and quantization has a noticeable effect. However, since the CNN reuses weights for its MACs, most of the movement is of the inputs and outputs, so quantization has a smaller effect. Therefore, the CNN's bytes barely drop, and neither does its energy. Additionally, on the ESP32, most of the CNN's energy is from MACs (85% at 32-bit), rather than byte movement, so quantization barely cuts energy.
+As quantization only shrinks weights, inputs and outputs stay float32. In the MLP, since there are unique weights for each connection, the majority of the model's movement is weights (weights are ~98% at 32-bit) and quantization has a noticeable effect. However, since the CNN reuses weights for its MACs, most of the movement is of the inputs and outputs, so quantization has a smaller effect. Therefore, the CNN's bytes moved only drop about 30%, compared to about 86% for the MLP. I estimate this cuts the CNN's energy by about 21% on the H100, but only about 4% on the ESP32. The ESP32 saves less because most of the CNN's energy is from MACs (85% at 32-bit), and those stay float32, so quantizing weights doesn't make them much cheaper. 
 
 
 
