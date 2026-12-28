@@ -5,8 +5,8 @@ from torch.utils.data import DataLoader
 
 from data import get_data
 from model import MLP
-from quantscope.quantize import quantize
-from quantscope.manual_forward import my_forward, my_forward_int
+from qjoule.quantize import quantize
+from qjoule.manual_forward import my_forward, my_forward_int
 
 model = MLP(784, 64, 10)
 weights = torch.load("results/mlp.pt")

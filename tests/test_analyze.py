@@ -6,8 +6,8 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from quantscope.analyze import analyze
-from quantscope.chips import CHIPS
+from qjoule.analyze import analyze
+from qjoule.chips import CHIPS
 
 
 def fake_loader():
@@ -34,7 +34,7 @@ def test_no_warning_when_everything_is_supported():
         analyze(model, fake_loader(), [4], CHIPS["esp32"])
 
 
-@pytest.mark.filterwarnings("ignore:QuantScope skipped")
+@pytest.mark.filterwarnings("ignore:qjoule skipped")
 def test_leaves_the_original_model_alone():
     model = model_with_batchnorm()
     before = copy.deepcopy(model.state_dict())

@@ -28,7 +28,7 @@ class AnalysisResult():
     def summary(self):
         bits_list = sorted(self.sweep.keys(), reverse=True)
 
-        print("Quantscope analysis")
+        print("qjoule analysis")
         base = f"baseline (float32): {self.baseline*100:.2f}%"
         base += f"   {self.baseline_bytes:,} B"
         print(base)
@@ -244,7 +244,7 @@ def analyze(model, loader, bits, chip=None):
         
     if warning_layers:
         skipped = ", ".join(f"{name} ({kind})" for name, kind in warning_layers)
-        warnings.warn(f"QuantScope skipped layers it doesn't support: {skipped}. The totals don't include them.")
+        warnings.warn(f"qjoule skipped layers it doesn't support: {skipped}. The totals don't include them.")
 
     return AnalysisResult(baseline, sweep, layers, baseline_bytes, energy, joules, times, chip)
     

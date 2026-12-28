@@ -5,8 +5,8 @@ from torch.utils.data import DataLoader
 
 from data import get_data
 from model import MLP, CNN
-from quantscope.analyze import analyze
-from quantscope.chips import CHIPS
+from qjoule.analyze import analyze
+from qjoule.chips import CHIPS
 
 models = {
     "mlp": MLP(784, 64, 10),

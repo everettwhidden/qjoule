@@ -1,7 +1,7 @@
 import torch
 
 from model import CNN
-from quantscope.energy import layer_shapes, layer_macs, layer_bytes_moved
+from qjoule.energy import layer_shapes, layer_macs, layer_bytes_moved
 
 model = CNN()
 x = torch.zeros(1, 1, 28, 28)  # one blank image

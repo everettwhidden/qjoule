@@ -5,8 +5,8 @@ from torch.utils.data import DataLoader
 
 from data import get_data
 from model import MLP
-from quantscope.eval import evaluate
-from quantscope.quantize import quantize, quantize_model, layer_sensitivity
+from qjoule.eval import evaluate
+from qjoule.quantize import quantize, quantize_model, layer_sensitivity
 
 model = MLP(784, 64, 10)
 weights = torch.load("results/mlp.pt")

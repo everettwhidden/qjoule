@@ -1,10 +1,10 @@
-# QuantScope
+# qjoule
 
-QuantScope is an open source tool that analyzes the per-layer effect of quantization on neural networks. It measures how quantization affects accuracy and calculates size and data movement. Additionally, it estimates energy and time per chip for each layer. As of now, it only supports nn.Linear and nn.Conv2d layers, and has yet to have its calculations tested against real hardware.
+qjoule is an open source tool that analyzes the per-layer effect of quantization on neural networks. It measures how quantization affects accuracy and calculates size and data movement. Additionally, it estimates energy and time per chip for each layer. As of now, it only supports nn.Linear and nn.Conv2d layers, and has yet to have its calculations tested against real hardware.
 
 ## Why
 
-A common interpretation of quantization is that it is an easy solution to AI energy usage: one could lower the accuracy slightly, and in exchange, use fewer bits and less energy. However, this is not always the case. Real hardware costs depend on how much data is being moved between memory and the chip, whether the chip can compute with less precision, and whether a layer is limited by memory or math. QuantScope aims to answer a relevant question: does quantization actually reduce energy costs, or does it just look smaller on paper?
+A common interpretation of quantization is that it is an easy solution to AI energy usage: one could lower the accuracy slightly, and in exchange, use fewer bits and less energy. However, this is not always the case. Real hardware costs depend on how much data is being moved between memory and the chip, whether the chip can compute with less precision, and whether a layer is limited by memory or math. qjoule aims to answer a relevant question: does quantization actually reduce energy costs, or does it just look smaller on paper?
 
 ## What it does now
 
@@ -21,10 +21,16 @@ Currently supports `nn.Linear` and `nn.Conv2d` layers with symmetric per-tensor 
 ## Quickstart
 
 ```bash
-git clone https://github.com/everettwhidden/quantscope.git
-cd quantscope
+pip install qjoule
+```
+
+To run the examples, get the repo instead:
+
+```bash
+git clone https://github.com/everettwhidden/qjoule.git
+cd qjoule
 python -m venv .venv && source .venv/bin/activate
-pip install -e .
+pip install -e ".[examples]"
 ```
 
 Train the example MNIST model and run the analysis (from the repo root):
@@ -39,8 +45,8 @@ python examples/check_analyze.py cnn
 Using it on your own model:
 
 ```python
-from quantscope.analyze import analyze
-from quantscope.chips import CHIPS
+from qjoule.analyze import analyze
+from qjoule.chips import CHIPS
 
 r = analyze(model, test_loader, bits=[8, 6, 4, 3, 2], chip = CHIPS["esp32"])
 r.summary()        # accuracy, size, MACs, bytes moved
@@ -62,7 +68,7 @@ my_chip = {
 r = analyze(model, test_loader, bits=[8, 4], chip=my_chip)
 ```
 
-The numbers above are made up. Spec sheets usually list FLOPS, and one MAC is 2 FLOPs, so divide by 2. See `src/quantscope/chips.py` for the built-in chips and where their numbers come from.
+The numbers above are made up. Spec sheets usually list FLOPS, and one MAC is 2 FLOPs, so divide by 2. See `src/qjoule/chips.py` for the built-in chips and where their numbers come from.
 
 ## Results (MNIST MLP)
 
@@ -89,8 +95,8 @@ Model: 784 → 64 → 10 MLP, 50,890 parameters, 96.51% test accuracy at float32
 | fc1 | 50,176 | 53,828 | 41,284 | 28,740 | 22,468 | 16,196 |
 | fc2 | 640 | 980 | 820 | 660 | 580 | 500 |
 
-![Accuracy vs. bit width](docs/accuracy_vs_bits.png)
-![Model size vs. bit width](docs/size.png)
+![Accuracy vs. bit width](https://raw.githubusercontent.com/everettwhidden/qjoule/main/docs/accuracy_vs_bits.png)
+![Model size vs. bit width](https://raw.githubusercontent.com/everettwhidden/qjoule/main/docs/size.png)
 
 ## Results (MNIST CNN)
 
@@ -143,8 +149,8 @@ Estimated energy per image. Blue is MACs, orange is moving bytes. Each plot has 
 
 | | ESP32 | H100 |
 |---|---|---|
-| MLP | ![MLP energy on ESP32](docs/mlp_esp32_energy.png) | ![MLP energy on H100](docs/mlp_h100_energy.png) |
-| CNN | ![CNN energy on ESP32](docs/cnn_esp32_energy.png) | ![CNN energy on H100](docs/cnn_h100_energy.png) |
+| MLP | ![MLP energy on ESP32](https://raw.githubusercontent.com/everettwhidden/qjoule/main/docs/mlp_esp32_energy.png) | ![MLP energy on H100](https://raw.githubusercontent.com/everettwhidden/qjoule/main/docs/mlp_h100_energy.png) |
+| CNN | ![CNN energy on ESP32](https://raw.githubusercontent.com/everettwhidden/qjoule/main/docs/cnn_esp32_energy.png) | ![CNN energy on H100](https://raw.githubusercontent.com/everettwhidden/qjoule/main/docs/cnn_h100_energy.png) |
 
 **Weakest layer depends on bit width**
 
@@ -214,4 +220,4 @@ Every MAC is charged at the fp32 cost, since only weights are quantized.
 - [AIMET](https://github.com/quic/aimet) (Qualcomm): per-layer quantization sensitivity and automatic compression
 - [ExecuTorch](https://github.com/pytorch/executorch) (PyTorch): deploying quantized models to edge devices
 
-QuantScope focuses on a different question: whether quantization actually reduces energy on a given chip, and why not when it doesn't.
+qjoule focuses on a different question: whether quantization actually reduces energy on a given chip, and why not when it doesn't.

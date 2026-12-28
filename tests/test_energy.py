@@ -2,8 +2,8 @@ import pytest
 import torch
 import torch.nn as nn
 
-from quantscope.chips import CHIPS
-from quantscope.energy import (
+from qjoule.chips import CHIPS
+from qjoule.energy import (
     layer_bytes_moved,
     layer_energy,
     layer_macs,

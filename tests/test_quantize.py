@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-from quantscope.quantize import layer_size_bytes, model_size_bytes, quantize, quantize_model
+from qjoule.quantize import layer_size_bytes, model_size_bytes, quantize, quantize_model
 
 
 def test_quantize_by_hand():
