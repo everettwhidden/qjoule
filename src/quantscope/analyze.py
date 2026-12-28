@@ -143,7 +143,9 @@ class AnalysisResult():
             ax.set_ylabel("accuracy (%)")
             ax.invert_xaxis()
 
-        ax2.set_ylim(90, 100)
+        # zoom in on the area just under the baseline
+        base = self.baseline * 100
+        ax2.set_ylim(base - 10, base + 1)
         ax1.set_title("full range")
         ax2.set_title("zoomed")
         ax1.legend()
