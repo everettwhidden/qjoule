@@ -12,6 +12,15 @@ void linear (const std::vector<float>& W, const std::vector<float>& x, const std
     }
 }
 
+void relu(std::vector<float>& h) {
+    for (int i = 0; i < h.size(); i++){
+        if (h[i] < 0) {
+            h[i] = 0;
+        }
+    }
+}
+
+
 int main() {
     const std::vector<float> W = {1, 2, 3, 0, -1, 1};
     const std::vector<float> x = {1, 0, 2};
@@ -23,5 +32,11 @@ int main() {
     linear(W, x, b, y, n_in, n_out);
     for (int i = 0; i < n_out; i++) {
         std::cout << y[i] << "\n";
+    }
+
+    std::vector<float> h = {8, -3, 0, -0.5, 2};
+    relu(h);
+    for (int i = 0; i < h.size(); i++) {
+        std::cout << h[i] << "\n";
     }
 }
