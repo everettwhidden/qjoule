@@ -204,6 +204,7 @@ Every MAC is charged at the fp32 cost, since only weights are quantized.
 - Unpacking low-bit weights isn't counted
 - Both models would fit in an H100's cache, so real numbers would differ
 - The MAC energy is a 45 nm estimate, used for both chips
+- The energy estimate does not yet include the power the chip uses from being on while the model runs. Real energy use will be higher than the estimate, and real savings from quantization could be much smaller.
 
 
 ## Roadmap
