@@ -7,3 +7,4 @@ results/
 dist/
 build/
 firmware/mlp
+firmware/weights.h
