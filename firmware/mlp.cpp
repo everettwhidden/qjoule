@@ -14,6 +14,10 @@ void linear (const float* W, const float* x, const float* b, float* y, const int
     }
 }
 
+void linear_4bit (const float* W, const float* x, const float* b, float* y, const int n_in, const int n_out) {
+    
+}
+
 void relu(std::vector<float>& h) {
     for (int i = 0; i < h.size(); i++){
         if (h[i] < 0) {
