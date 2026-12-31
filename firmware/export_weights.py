@@ -54,7 +54,7 @@ def pack_weights(weights):
     return packed_8bit
 
 if __name__ == "__main__":
-    with open("firmware/weights.h", "w") as f:
+    with open("firmware/esp32/weights.h", "w") as f:
         f.write("#pragma once\n")
         f.write("#include <cstdint>\n")
 
